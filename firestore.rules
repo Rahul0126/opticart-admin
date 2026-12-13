@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{userId} {
+      allow read, write: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /products/{productId} {
+      // Buyers can query published products. A seller can query their own full catalog.
+      allow get, list: if resource.data.active == true
+        || (signedIn() && resource.data.sellerId == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.sellerId == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.price is number
+        && request.resource.data.stock is int
+        && request.resource.data.imageUrls is list;
+
+      allow update: if signedIn()
+        && resource.data.sellerId == request.auth.uid
+        && request.resource.data.sellerId == request.auth.uid;
+
+      allow delete: if signedIn() && resource.data.sellerId == request.auth.uid;
+    }
+
+    match /seller_orders/{sellerOrderId} {
+      function validBuyerOrder() {
+        let data = request.resource.data;
+        let product = get(/databases/$(database)/documents/products/$(data.productId)).data;
+        let item = data.items[0];
+        return signedIn()
+          && data.productId is string
+          && data.buyerId == request.auth.uid
+          && data.items is list
+          && data.items.size() == 1
+          && product.active == true
+          && product.sellerId == data.sellerId
+          && item.id == data.productId
+          && item.price == product.price
+          && item.quantity is int
+          && item.quantity > 0
+          && product.stock >= item.quantity
+          && data.totalAmount == item.price * item.quantity;
+      }
+
+      allow get, list: if signedIn() && resource.data.sellerId == request.auth.uid;
+      allow create: if validBuyerOrder();
+      allow update: if signedIn()
+        && resource.data.sellerId == request.auth.uid
+        && request.resource.data.sellerId == resource.data.sellerId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['Processing', 'Shipped', 'Delivered', 'Cancelled'];
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow get, list: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
