@@ -12,6 +12,9 @@ class StoreOrder {
     required this.total,
     required this.status,
     required this.createdAt,
+    required this.paymentMethod,
+    required this.paymentStatus,
+    required this.paymentReference,
   });
 
   final String id;
@@ -24,6 +27,9 @@ class StoreOrder {
   final double total;
   final String status;
   final DateTime? createdAt;
+  final String paymentMethod;
+  final String paymentStatus;
+  final String paymentReference;
 
   factory StoreOrder.fromDocument(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? const <String, dynamic>{};
@@ -32,9 +38,10 @@ class StoreOrder {
     return StoreOrder(
       id: (data['orderId'] ?? doc.id).toString(),
       documentId: doc.id,
-      customerId: (data['buyerId'] ?? '').toString(),
-      customer: (data['buyerName'] ?? 'Customer').toString(),
-      email: (data['buyerEmail'] ?? '').toString(),
+      customerId: (data['buyerId'] ?? data['userId'] ?? '').toString(),
+      customer:
+          (data['buyerName'] ?? data['userName'] ?? 'Customer').toString(),
+      email: (data['buyerEmail'] ?? data['userEmail'] ?? '').toString(),
       date: createdAt == null ? 'Recently placed' : _formatDate(createdAt),
       items:
           (data['itemCount'] as num?)?.toInt() ??
@@ -42,7 +49,23 @@ class StoreOrder {
       total: (data['totalAmount'] as num? ?? 0).toDouble(),
       status: (data['status'] ?? 'Processing').toString(),
       createdAt: createdAt,
+      paymentMethod: (data['paymentMethod'] ?? 'Not provided').toString(),
+      paymentStatus: (data['paymentStatus'] ?? 'Not recorded').toString(),
+      paymentReference:
+          (data['paymentReference'] ?? data['transactionId'] ?? '').toString(),
     );
+  }
+
+  static List<StoreOrder> newestFirst(Iterable<StoreOrder> orders) {
+    final sorted = orders.toList();
+    sorted.sort((a, b) {
+      final aDate = a.createdAt;
+      final bDate = b.createdAt;
+      if (aDate == null) return bDate == null ? 0 : 1;
+      if (bDate == null) return -1;
+      return bDate.compareTo(aDate);
+    });
+    return sorted;
   }
 
   static String _formatDate(DateTime date) =>

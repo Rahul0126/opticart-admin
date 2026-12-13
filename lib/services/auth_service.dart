@@ -19,6 +19,9 @@ class AuthService {
     );
   }
 
+  Future<void> sendPasswordResetEmail({required String email}) =>
+      _auth.sendPasswordResetEmail(email: email.trim());
+
   Future<void> signUp({
     required String name,
     required String email,

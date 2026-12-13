@@ -38,9 +38,9 @@ class DashboardScreen extends StatelessWidget {
                 );
               }
 
-              final orders = orderSnapshot.data!.docs
-                  .map(StoreOrder.fromDocument)
-                  .toList();
+              final orders = StoreOrder.newestFirst(
+                orderSnapshot.data!.docs.map(StoreOrder.fromDocument),
+              );
               final products = productSnapshot.data!.docs;
               final customers = orders
                   .map((order) => order.customerId)

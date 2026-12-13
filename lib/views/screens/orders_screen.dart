@@ -38,9 +38,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
           );
         if (!snapshot.hasData)
           return const Center(child: CircularProgressIndicator());
-        final allOrders = snapshot.data!.docs
-            .map(StoreOrder.fromDocument)
-            .toList();
+        final allOrders = StoreOrder.newestFirst(
+          snapshot.data!.docs.map(StoreOrder.fromDocument),
+        );
         final orders = filter == 'All orders'
             ? allOrders
             : allOrders.where((order) => order.status == filter).toList();
@@ -151,6 +151,16 @@ class _OrderCard extends StatelessWidget {
             '${order.date} · ${order.items} ${order.items == 1 ? 'item' : 'items'}',
             style: const TextStyle(fontSize: 11, color: Color(0xFF75817B)),
           ),
+          const SizedBox(height: 5),
+          Text(
+            'Payment: ${order.paymentMethod} · ${order.paymentStatus}',
+            style: const TextStyle(fontSize: 11, color: Color(0xFF75817B)),
+          ),
+          if (order.paymentReference.isNotEmpty)
+            Text(
+              'Reference: ${order.paymentReference}',
+              style: const TextStyle(fontSize: 11, color: Color(0xFF75817B)),
+            ),
           const Divider(height: 22),
           Row(
             children: [

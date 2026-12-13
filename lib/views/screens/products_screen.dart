@@ -7,6 +7,32 @@ import 'package:image_picker/image_picker.dart';
 import '../../models/product_model.dart';
 import '../../services/product_repository.dart';
 
+const _productCategories = [
+  'Eyeglasses',
+  'Sunglasses',
+  'Kids',
+  'Footwear',
+  'Clothing',
+  'Fashion',
+  'Electronics',
+  'Smartphones',
+  'Computers & Laptops',
+  'Headphones & Audio',
+  'Watches',
+  'Bags & Luggage',
+  'Jewelry',
+  'Beauty & Personal Care',
+  'Home & Kitchen',
+  'Sports & Outdoors',
+  'Toys & Games',
+  'Books & Stationery',
+  'Health & Wellness',
+  'Automotive',
+  'Grocery',
+  'Accessories',
+  'Other',
+];
+
 class ProductsScreen extends StatefulWidget {
   const ProductsScreen({super.key});
   @override
@@ -89,9 +115,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                 children: [
                   for (final value in const [
                     'All',
-                    'Eyeglasses',
-                    'Sunglasses',
-                    'Kids',
+                    ..._productCategories,
                   ])
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
@@ -141,7 +165,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
     Uint8List? imageBytes;
     String? imageName;
     String? imageError;
-    var selectedCategory = 'Eyeglasses';
+    var selectedCategory = _productCategories.first;
     var active = true;
     var genuine = true;
     final form = await showDialog<_ProductForm>(
@@ -162,7 +186,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                     DropdownButtonFormField<String>(
                       initialValue: selectedCategory,
                       decoration: const InputDecoration(labelText: 'Category'),
-                      items: const ['Eyeglasses', 'Sunglasses', 'Kids']
+                      items: _productCategories
                           .map(
                             (value) => DropdownMenuItem(
                               value: value,

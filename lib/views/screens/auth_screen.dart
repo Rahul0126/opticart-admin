@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../services/auth_service.dart';
+import 'forgot_password_screen.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -61,6 +62,12 @@ class _AuthScreenState extends State<AuthScreen> {
     }
     if (message.contains('weak-password'))
       return 'Use a stronger password (at least 6 characters).';
+    if (message.contains('user-not-found'))
+      return 'No seller account was found for that email.';
+    if (message.contains('invalid-email'))
+      return 'Enter a valid email address.';
+    if (message.contains('too-many-requests'))
+      return 'Too many attempts. Wait a little and try again.';
     if (message.contains('network-request-failed'))
       return 'Check your internet connection and try again.';
     return 'Could not ${_isSignUp ? 'create account' : 'sign in'}. Please try again.';
@@ -159,6 +166,22 @@ class _AuthScreenState extends State<AuthScreen> {
                           ? 'Use at least 6 characters'
                           : null,
                     ),
+                    if (!_isSignUp)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: _busy
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => ForgotPasswordScreen(
+                                      initialEmail: _email.text.trim(),
+                                    ),
+                                  ),
+                                ),
+                          child: const Text('Forgot password?'),
+                        ),
+                      ),
                     if (_error != null) ...[
                       const SizedBox(height: 12),
                       Text(

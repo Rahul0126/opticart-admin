@@ -67,6 +67,21 @@ uploaded source does not provide a payment transaction/reference ID or a
 separate payment status. The admin cannot show gateway settlement/payment
 details until the buyer/payment integration writes those fields.
 
+The product screen listens to Firestore product documents, so a changed
+`products/{productId}.stock` value appears live in the admin app. Stock must be
+decremented by the checkout/backend when the order is accepted (preferably in
+the same transaction as order creation). The admin should not subtract stock
+again when it sees an order, because that could double-decrement inventory if
+checkout already performed the update. The uploaded buyer source only checks
+out the order; its stock-decrement behavior must be verified in the updated
+buyer code.
+
+For example, when stock is 10 and a quantity-2 order is confirmed, checkout
+must atomically write the order and update the product stock to 8. The current
+Firestore rules validate that stock is sufficient at order creation but do not
+perform this decrement themselves. If the buyer app has not added that
+transaction or a trusted backend function, the admin will continue to show 10.
+
 ## Seller data ownership
 
 Seller sign-in uses Firebase Authentication email/password accounts. Every

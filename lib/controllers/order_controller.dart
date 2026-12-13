@@ -11,7 +11,9 @@ class OrderController extends ChangeNotifier {
     : _repository = repository ?? StoreDataRepository() {
     _subscription = _repository.watchOrders().listen(
       (snapshot) {
-        _orders = snapshot.docs.map(StoreOrder.fromDocument).toList();
+        _orders = StoreOrder.newestFirst(
+          snapshot.docs.map(StoreOrder.fromDocument),
+        );
         _error = null;
         notifyListeners();
       },
