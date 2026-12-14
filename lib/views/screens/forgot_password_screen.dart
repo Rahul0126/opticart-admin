@@ -47,13 +47,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         _error = switch (error.code) {
           'invalid-email' => 'Enter a valid email address.',
           'user-not-found' => 'No seller account was found for that email.',
-          'too-many-requests' => 'Too many attempts. Wait a little and try again.',
-          'network-request-failed' => 'Check your internet connection and try again.',
+          'too-many-requests' =>
+            'Too many attempts. Wait a little and try again.',
+          'network-request-failed' =>
+            'Check your internet connection and try again.',
           _ => 'Could not send the reset email. Please try again.',
         };
       });
     } catch (_) {
-      if (mounted) setState(() => _error = 'Could not send the reset email. Please try again.');
+      if (mounted)
+        setState(
+          () => _error = 'Could not send the reset email. Please try again.',
+        );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -93,9 +98,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         Text(
           'Forgot your password?',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         const Text(
@@ -142,13 +147,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget _buildSentState() => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Icon(Icons.check_circle_outline, size: 54, color: Color(0xFF18866B)),
+      const Icon(
+        Icons.check_circle_outline,
+        size: 54,
+        color: Color(0xFF18866B),
+      ),
       const SizedBox(height: 16),
       Text(
         'Check your email',
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w700,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
       ),
       const SizedBox(height: 8),
       Text(

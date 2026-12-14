@@ -2,4 +2,5 @@
 <resources>
     <color name="opticart_splash_background">#F6F7F4</color>
     <color name="opticart_splash_icon_background">#E6F3EC</color>
+    <color name="opticart_brand_green">#18866B</color>
 </resources>

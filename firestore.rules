@@ -29,6 +29,60 @@ service cloud.firestore {
     }
 
     match /seller_orders/{sellerOrderId} {
+      function inventoryProductBefore() {
+        return get(/databases/$(database)/documents/products/$(resource.data.productId)).data;
+      }
+
+      function inventoryProductAfter() {
+        return getAfter(/databases/$(database)/documents/products/$(resource.data.productId)).data;
+      }
+
+      function validInventoryDeduction() {
+        let productBefore = inventoryProductBefore();
+        let productAfter = inventoryProductAfter();
+        let item = resource.data.items[0];
+        return resource.data.inventoryAdjusted != true
+          && request.resource.data.inventoryAdjusted == true
+          && request.resource.data.inventoryAdjustedAt is timestamp
+          && resource.data.status != 'Cancelled'
+          && resource.data.items is list
+          && resource.data.items.size() == 1
+          && item.quantity is int
+          && item.quantity > 0
+          && productBefore.sellerId == request.auth.uid
+          && productAfter.sellerId == request.auth.uid
+          && productBefore.stock is int
+          && productAfter.stock == productBefore.stock - item.quantity;
+      }
+
+      function validInventoryRestock() {
+        let productBefore = inventoryProductBefore();
+        let productAfter = inventoryProductAfter();
+        let item = resource.data.items[0];
+        return resource.data.inventoryAdjusted == true
+          && resource.data.inventoryRestored != true
+          && request.resource.data.inventoryRestored == true
+          && request.resource.data.inventoryRestoredAt is timestamp
+          && resource.data.status == 'Cancelled'
+          && resource.data.items is list
+          && resource.data.items.size() == 1
+          && item.quantity is int
+          && item.quantity > 0
+          && productBefore.sellerId == request.auth.uid
+          && productAfter.sellerId == request.auth.uid
+          && productBefore.stock is int
+          && productAfter.stock == productBefore.stock + item.quantity;
+      }
+
+      function validInventoryUpdate() {
+        let changed = request.resource.data.diff(resource.data).affectedKeys();
+        let deductionChanged = changed.hasAny(['inventoryAdjusted', 'inventoryAdjustedAt']);
+        let restorationChanged = changed.hasAny(['inventoryRestored', 'inventoryRestoredAt']);
+        return (!deductionChanged && !restorationChanged)
+          || (deductionChanged && !restorationChanged && validInventoryDeduction())
+          || (restorationChanged && !deductionChanged && validInventoryRestock());
+      }
+
       function validBuyerOrder() {
         let data = request.resource.data;
         let product = get(/databases/$(database)/documents/products/$(data.productId)).data;
@@ -53,8 +107,23 @@ service cloud.firestore {
       allow update: if signedIn()
         && resource.data.sellerId == request.auth.uid
         && request.resource.data.sellerId == resource.data.sellerId
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
-        && request.resource.data.status in ['Processing', 'Shipped', 'Delivered', 'Cancelled'];
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status',
+          'updatedAt',
+          'inventoryAdjusted',
+          'inventoryAdjustedAt',
+          'inventoryRestored',
+          'inventoryRestoredAt'
+        ])
+        && request.resource.data.status in ['Processing', 'Shipped', 'Delivered', 'Cancelled']
+        && (
+          request.resource.data.status == resource.data.status
+          || (resource.data.status == 'Processing'
+            && request.resource.data.status in ['Shipped', 'Cancelled'])
+          || (resource.data.status == 'Shipped'
+            && request.resource.data.status in ['Delivered', 'Cancelled'])
+        )
+        && validInventoryUpdate();
       allow delete: if false;
     }
 

@@ -78,9 +78,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       controller: _pageController,
                       itemCount: _pages.length,
                       onPageChanged: (page) => setState(() => _page = page),
-                      itemBuilder: (context, index) => _OnboardingPage(
-                        data: _pages[index],
-                      ),
+                      itemBuilder: (context, index) =>
+                          _OnboardingPage(data: _pages[index]),
                     ),
                   ),
                   Row(
@@ -107,9 +106,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: FilledButton(
                       onPressed: _next,
                       child: Text(
-                        _page == _pages.length - 1
-                            ? 'Get started'
-                            : 'Continue',
+                        _page == _pages.length - 1 ? 'Get started' : 'Continue',
                       ),
                     ),
                   ),

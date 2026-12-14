@@ -58,8 +58,8 @@ class DashboardScreen extends StatelessWidget {
                   const Color(0xFF18866B),
                 ),
                 DashboardMetric(
-              'Orders',
-              '${orders.map((order) => order.id).toSet().length}',
+                  'Orders',
+                  '${orders.map((order) => order.id).toSet().length}',
                   'All time',
                   Icons.shopping_bag_outlined,
                   const Color(0xFF617EC1),

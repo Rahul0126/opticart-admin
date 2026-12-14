@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../controllers/admin_navigation_controller.dart';
+import '../../services/inventory_sync_service.dart';
 import '../widgets/app_navigation.dart';
 import 'customers_screen.dart';
 import 'dashboard_screen.dart';
@@ -15,9 +18,18 @@ class AdminShell extends StatefulWidget {
 
 class _AdminShellState extends State<AdminShell> {
   final controller = AdminNavigationController();
+  late final InventorySyncService inventorySync;
+
+  @override
+  void initState() {
+    super.initState();
+    inventorySync = InventorySyncService()..start();
+  }
+
   @override
   void dispose() {
     controller.dispose();
+    unawaited(inventorySync.dispose());
     super.dispose();
   }
 

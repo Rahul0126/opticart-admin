@@ -15,6 +15,8 @@ class StoreOrder {
     required this.paymentMethod,
     required this.paymentStatus,
     required this.paymentReference,
+    required this.inventoryAdjusted,
+    required this.inventoryRestored,
   });
 
   final String id;
@@ -30,6 +32,8 @@ class StoreOrder {
   final String paymentMethod;
   final String paymentStatus;
   final String paymentReference;
+  final bool inventoryAdjusted;
+  final bool inventoryRestored;
 
   factory StoreOrder.fromDocument(DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? const <String, dynamic>{};
@@ -39,8 +43,8 @@ class StoreOrder {
       id: (data['orderId'] ?? doc.id).toString(),
       documentId: doc.id,
       customerId: (data['buyerId'] ?? data['userId'] ?? '').toString(),
-      customer:
-          (data['buyerName'] ?? data['userName'] ?? 'Customer').toString(),
+      customer: (data['buyerName'] ?? data['userName'] ?? 'Customer')
+          .toString(),
       email: (data['buyerEmail'] ?? data['userEmail'] ?? '').toString(),
       date: createdAt == null ? 'Recently placed' : _formatDate(createdAt),
       items:
@@ -53,6 +57,8 @@ class StoreOrder {
       paymentStatus: (data['paymentStatus'] ?? 'Not recorded').toString(),
       paymentReference:
           (data['paymentReference'] ?? data['transactionId'] ?? '').toString(),
+      inventoryAdjusted: data['inventoryAdjusted'] == true,
+      inventoryRestored: data['inventoryRestored'] == true,
     );
   }
 

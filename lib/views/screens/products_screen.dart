@@ -113,10 +113,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  for (final value in const [
-                    'All',
-                    ..._productCategories,
-                  ])
+                  for (final value in const ['All', ..._productCategories])
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(

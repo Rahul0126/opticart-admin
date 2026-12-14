@@ -156,6 +156,21 @@ class _OrderCard extends StatelessWidget {
             'Payment: ${order.paymentMethod} · ${order.paymentStatus}',
             style: const TextStyle(fontSize: 11, color: Color(0xFF75817B)),
           ),
+          Text(
+            order.inventoryRestored
+                ? 'Stock restored'
+                : order.inventoryAdjusted
+                ? 'Stock deducted'
+                : order.status == 'Cancelled'
+                ? 'No stock change (cancelled)'
+                : 'Stock update pending',
+            style: TextStyle(
+              fontSize: 11,
+              color: order.inventoryAdjusted || order.inventoryRestored
+                  ? const Color(0xFF18866B)
+                  : const Color(0xFF75817B),
+            ),
+          ),
           if (order.paymentReference.isNotEmpty)
             Text(
               'Reference: ${order.paymentReference}',

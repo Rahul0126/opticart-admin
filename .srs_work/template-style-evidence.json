@@ -1,0 +1,170 @@
+{
+  "input": "C:\\Users\\Alpesh\\Desktop\\project-format.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 35
+  },
+  "direct_run_formatting_runs": 362,
+  "direct_paragraph_formatting_paragraphs": 134,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 4,
+      "text": "[Project Name]",
+      "style": "Title"
+    },
+    {
+      "para_index": 9,
+      "text": "Master of Computer Application ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 10,
+      "text": "To",
+      "style": "Normal"
+    },
+    {
+      "para_index": 14,
+      "text": "SUBMITTED BY",
+      "style": "Normal"
+    },
+    {
+      "para_index": 15,
+      "text": "[Student name 1].\t[Student enrollment no 1]",
+      "style": "Normal"
+    },
+    {
+      "para_index": 16,
+      "text": "[Student name 2].\t[Student enrollment no 2]",
+      "style": "Normal"
+    },
+    {
+      "para_index": 17,
+      "text": "[Student name 3].\t[Student enrollment no 3]",
+      "style": "Normal"
+    },
+    {
+      "para_index": 20,
+      "text": "UNDER THE GUIDANCE OF",
+      "style": "Normal"
+    },
+    {
+      "para_index": 23,
+      "text": "Prof. Bhavy Parmar   \tDr. Paresh Tanna",
+      "style": "Normal"
+    },
+    {
+      "para_index": 32,
+      "text": "SCHOOL OF ENGINEERING, RK UNIVERSITY,",
+      "style": "Normal"
+    },
+    {
+      "para_index": 33,
+      "text": "RAJKOT",
+      "style": "Normal"
+    },
+    {
+      "para_index": 38,
+      "text": "DECLARATION",
+      "style": "Normal"
+    },
+    {
+      "para_index": 44,
+      "text": "Project Team",
+      "style": "Normal"
+    },
+    {
+      "para_index": 47,
+      "text": "[Student name 1]      (enrollment no 1) ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 49,
+      "text": "[Student name 2]      (enrollment no 2)  ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 51,
+      "text": "[Student name 3]      (enrollment no 3) ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 58,
+      "text": "TABLE OF CONTENTS",
+      "style": "Normal"
+    },
+    {
+      "para_index": 66,
+      "text": "TITLE",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 68,
+      "text": "ACKNOWLEDGEMENT",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 69,
+      "text": "0",
+      "style": "Table Paragraph"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "",
+        "style": "Body Text"
+      },
+      {
+        "para_index": 2,
+        "text": "",
+        "style": "Body Text"
+      },
+      {
+        "para_index": 5,
+        "text": "A PROJECTREPORT",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "text": "",
+        "style": "Body Text"
+      },
+      {
+        "para_index": 7,
+        "text": "SUBMITTED IN PARTIAL FULFILLMENT OF THE REQUIREMENT FOR 1st Semester ",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 4,
+        "run_text": "[Project Name]",
+        "style": "Title"
+      },
+      {
+        "para_index": 5,
+        "run_text": "A",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": " ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "PROJECTREPORT",
+        "style": "Normal"
+      },
+      {
+        "para_index": 7,
+        "run_text": "SUBMITTED",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

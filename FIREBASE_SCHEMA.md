@@ -68,19 +68,19 @@ separate payment status. The admin cannot show gateway settlement/payment
 details until the buyer/payment integration writes those fields.
 
 The product screen listens to Firestore product documents, so a changed
-`products/{productId}.stock` value appears live in the admin app. Stock must be
-decremented by the checkout/backend when the order is accepted (preferably in
-the same transaction as order creation). The admin should not subtract stock
-again when it sees an order, because that could double-decrement inventory if
-checkout already performed the update. The uploaded buyer source only checks
-out the order; its stock-decrement behavior must be verified in the updated
-buyer code.
+`products/{productId}.stock` value appears live in the admin app. The admin now
+listens to its seller-scoped order stream and atomically decrements the product
+stock by the order item's quantity while marking the order as adjusted. This is
+idempotent across admin app restarts and multiple signed-in admin devices. If
+an adjusted order is cancelled, the admin restores its quantity once.
 
-For example, when stock is 10 and a quantity-2 order is confirmed, checkout
-must atomically write the order and update the product stock to 8. The current
-Firestore rules validate that stock is sufficient at order creation but do not
-perform this decrement themselves. If the buyer app has not added that
-transaction or a trusted backend function, the admin will continue to show 10.
+This client-side sync runs when a seller is signed in and the admin app is
+connected; if the app was closed at checkout, pending orders are processed when
+the seller next opens it. The current rules validate that stock is sufficient
+when an order is created, but the buyer checkout may also decrement stock. If
+it does so without setting `inventoryAdjusted`, this admin sync will deduct a
+second time. The order writer and admin must use one inventory decrement owner.
+The inventory marker rules below must be published for this sync to work.
 
 ## Seller data ownership
 
